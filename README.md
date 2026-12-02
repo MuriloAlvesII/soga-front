@@ -134,12 +134,16 @@ Banco de Dados
 
 O Front não deve conter regras de acesso direto ao SQLite ou à estrutura interna do banco.
 
+### Repositórios relacionados
+
+- **[soga-front](https://github.com/MuriloAlvesII/soga-frontend.git)** — interface, estética, aparência e experiência de uso do sistema.
+- **[soga-back](https://github.com/MuriloAlvesII/soga-backend.git)** — integração entre o frontend e o `soga-db`.
+- **[soga-db](https://github.com/MuriloAlvesII/soga-db.git)** — API e banco de dados do sistema.
+
 ## Status
 
 Em desenvolvimento.
 
-## Repositórios relacionados
+## Projeto
 
-- `soga-db` → API e banco de dados.
-- `soga-back` → camada de integração.
-- `soga-front` → interface do sistema.
+**[SOGA — Sistema de Organização e Gestão de Arquivos](https://github.com/MuriloAlvesII/Sistema-de-Organizacao-e-Gerenciamento-de-Arquivos.git)**
