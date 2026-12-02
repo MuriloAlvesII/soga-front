@@ -137,7 +137,7 @@ O Front não deve conter regras de acesso direto ao SQLite ou à estrutura inter
 ### Repositórios relacionados
 
 - **[soga-front](https://github.com/MuriloAlvesII/soga-frontend.git)** — interface, estética, aparência e experiência de uso do sistema.
-- **[soga-back](https://github.com/MuriloAlvesII/soga-backend.git)** — integração entre o frontend e o `soga-db`.
+- **[soga-back](https://github.com/MuriloAlvesII/soga-backend.git)** — integração entre o `soga-front` e o `soga-db`.
 - **[soga-db](https://github.com/MuriloAlvesII/soga-db.git)** — API e banco de dados do sistema.
 
 ## Status
