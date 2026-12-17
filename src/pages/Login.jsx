@@ -1,29 +1,34 @@
 import { useState } from "react";
 import { cadastros } from "../services/dados";
-
-const usuarios = []; // fica só na memória, até recarregar a página
+import { post } from "../services/api";          
 
 export default function Login({ entrar }) {
   const [cadastrando, setCadastrando] = useState(false);
   const [aviso, setAviso] = useState("");
 
-  function enviar(e) {
+  async function enviar(e) {                       
     e.preventDefault();
     const dados = Object.fromEntries(new FormData(e.target));
-    const conta = usuarios.find((u) => u.email === dados.email);
 
     if (cadastrando) {
-      if (conta) return setAviso("Este e-mail já está cadastrado.");
-      usuarios.push(dados);
-      setCadastrando(false);
-      setAviso("Conta criada! Agora é só entrar.");
-    } else if (conta && conta.senha !== dados.senha) {
-      setAviso("Senha incorreta.");
-    } else {
-      entrar({
-        nome: conta ? conta.nome : dados.email.split("@")[0],
-        papel: conta ? conta.perfil : "Administrador",
+      setAviso("Cadastro ainda não disponível por aqui — peça para um administrador criar sua conta.");
+      return;
+    }
+
+    try {
+      const resposta = await post("/auth/login", {   
+        email: dados.email,
+        senha: dados.senha,
       });
+
+      localStorage.setItem("token", resposta.access_token); 
+
+      entrar({
+        nome: dados.email.split("@")[0], 
+        papel: "Usuário",
+      });
+    } catch (erro) {
+      setAviso(erro.message);           
     }
   }
 
