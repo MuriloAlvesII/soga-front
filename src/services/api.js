@@ -42,3 +42,22 @@ export async function post(caminho, dados) {
   const dadosResposta = await resposta.json();
   return dadosResposta;
 }
+
+
+export async function remover(caminho) {
+  const token = localStorage.getItem("token");
+
+  const resposta = await fetch(BASE_URL + caminho, {
+    method: "DELETE",
+    headers: {
+      "Authorization": "Bearer " + token,
+    },
+  });
+
+  if (resposta.ok === false) {
+    const erro = await resposta.json();
+    throw new Error(erro.detail);
+  }
+
+  return resposta.json();
+}
